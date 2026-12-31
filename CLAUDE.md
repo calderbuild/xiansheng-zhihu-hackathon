@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 当前状态
 
-知乎黑客松 2026·校园新锐季参赛项目"先声"。Next.js 16（App Router）+ TypeScript + Tailwind v4，工程计划见 `/Users/calder/.claude/plans/distributed-leaping-bee.md`（源于头脑对齐，任务顺序以它为准）。开发窗口 2026-09-13 10:00 - 09-15 10:00（48 小时）。
+知乎黑客松 2026·校园新锐季参赛项目"先声"。Next.js 16（App Router）+ TypeScript + Tailwind v4，工程计划见本地 `<LOCAL_PATH>/.claude/plans/distributed-leaping-bee.md`（源于头脑对齐，任务顺序以它为准）。开发窗口 2026-09-13 10:00 - 09-15 10:00（48 小时）。
 
 代码仓库（GitHub 公开）：`github.com/calderbuild/xiansheng-zhihu-hackathon`，`main` 分支。**CloudBase 云托管接的是 git 仓库源，不是 push 自动触发 webhook**——2026-09-14 实测验证过：push 后 13 分钟零构建，控制台"部署版本"列表原地不动；正确流程是每次 push 后手动进控制台 服务详情 → 更新服务（拉的是当前 `main` HEAD）→ 弹窗选"发布版本并自动切换流量至新版本" → 部署，才会触发真正的构建+发布（会生成新的部署 ID，如 021）。部署环境：腾讯云 CloudBase 个人版，环境 ID `cloud1-6ga7vui99fe83bbb`，服务名 `xiansheng`，容器监听 3000、访问端口映射到 80（Dockerfile 里非 root 用户不能绑 80，见 `Dockerfile` 注释）。**公网体验链接（已端到端验证可用）：`https://xiansheng-313076-9-1338128086.sh.run.tcloudbase.com/`**。
 
@@ -20,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **已知坑（别重踩）**：
 - `askZhida` 用 `zhida-fast-1p5` 时，system-role 指令会被稳定忽略（模型倾向写知乎风格的长文分析而不是私信开场白），把指令+一次性格式范例放进单条 user message（不用 system message）才可靠，已在 `src/app/api/icebreaker/route.ts` 里验证过短/长真实内容两种情况，详见该文件里的 `ponytail:` 注释。
 - `/api/icebreaker` 的结果按 `candidate.contentId + situation` 哈希缓存在进程内存（`src/lib/cache.ts`），本地开发时同一对组合会一直吃缓存——测新 prompt 前重启 `npm run dev` 清缓存，或换一个候选人/处境描述。
-- CloudBase 免费体验版环境新建后可能直接报"资源已临时隔离"，需升级到个人版（¥19.90/月起）才能用，详见 `~/.claude/projects/-Users-calder-hackathon-ieee-ies-genai-2026/memory/reference_hackathon_execution_playbook.md` 对应条目。
+- CloudBase 免费体验版环境新建后可能直接报"资源已临时隔离"，需升级到个人版（¥19.90/月起）才能用。
 - **CloudBase 容器"运行正常"不代表功能正常**：健康检查只看容器起没起来、端口有没有响应，不检查业务逻辑能不能跑。部署 003 曾长时间显示"正常"，但线上完全没配 `ZHIHU_ACCESS_SECRET`（环境变量设置那栏是空的 `--`），意味着 `/api/discover`、`/api/icebreaker` 会稳定 500——如果没有专门去公网链接手测一次完整流程，这个问题会被"部署成功"的绿色状态完全掩盖。**每次改了会影响生产的配置后，必须实际打开公网 URL 走一遍核心链路（搜索 + 生成开场白），不能只看 CloudBase 控制台的状态灯**。
 - `/api/icebreaker` 遇到 `ZhihuQuotaError`（知乎直答 100 次/天配额打满）会自动 fallback 到 `src/lib/openai-fallback.ts`（OpenAI-next 代理，模型 `gpt-4o-mini`）。该端点在 Node 默认 fetch UA 下会被 Cloudflare 拦（403 error 1010），已在实现里带上浏览器 UA 绕过，别去掉这个 header。
 - **CloudBase 的反向代理不把公网 Host 转发进容器**：`/api/auth/{login,callback,logout}` 里如果用 `new URL('/', request.url)` 构造重定向目标，线上会解析成容器内部绑定地址 `http://0.0.0.0:3000`（浏览器访问不到，OAuth 登录成功后卡在一个连不上的地址），本地 `npm run dev` 完全看不出这个问题（本地 Host 头正常）。已改用 `getAppOrigin()`（`src/lib/zhihu-oauth.ts`，从 `ZHIHU_OAUTH_REDIRECT_URI` 反推 origin）替代 `request.url`，以后这三个路由的重定向目标一律走这个 helper，不要改回 `request.url`。
