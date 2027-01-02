@@ -41,3 +41,34 @@ npx tsc --noEmit
 ```
 
 需要在 `.env.local` 里配置知乎开放平台的 `ZHIHU_ACCESS_SECRET`、`ZHIHU_OAUTH_APP_ID`、`ZHIHU_OAUTH_APP_KEY`、`ZHIHU_OAUTH_REDIRECT_URI` 等环境变量（不在仓库里，需自行在 developer.zhihu.com 申请）。
+
+
+<!-- COMPLIANCE:SCOPE-AND-DISCLAIMER:START -->
+## Scope, Safety Risks & Disclaimer
+
+### Intended Scope
+This project is provided free of charge as an open-source technical utility and demonstration tool for lawful developer workflows, personal productivity, and educational research.
+
+### Safety Risks & Known Limitations
+- **Third-Party Terms & Rate Limits**: When interacting with external websites, browsers, or APIs, users must comply with target platforms' Terms of Service, `robots.txt`, authentication rules, and rate limits. Do not use this tool for unauthorized scraping, bypassing access controls, or automated abuse/spam.
+- **Privacy, Copyright & Generated Content**: Users are responsible for ensuring lawful authorization before processing personal data, copyrighted materials, or third-party media. AI-generated text, images, audio, or video may contain inaccuracies or inadvertent likeness/copyright issues and must be reviewed and labeled as required by applicable law.
+- **Browser & Local Permissions**: Review all requested browser permissions, API scopes, and local storage behaviors before installing or modifying this software.
+
+### Open-Source Liability Disclaimer
+This software is provided **"AS IS"** under its open-source license without warranty of any kind. Downstream users and operators bear sole and independent responsibility for data-protection compliance (e.g., PIPL/GDPR), intellectual property rights, platform rules, and any consequences arising from deployment or content distribution. Unlawful or unauthorized use is strictly prohibited.
+
+---
+
+## 功能边界、安全风险与免责声明
+
+### 功能与适用边界
+本项目为免费开源的技术工具与示例实现，仅限用于合法合规的研发学习、个人效率提升及经授权的自动化场景。
+
+### 安全风险与已知局限
+- **第三方平台条款与访问合规**：对接外部网站、浏览器或第三方接口时，使用者须遵守目标站点的服务条款（ToS）、`robots.txt` 与频率限制，严禁用于未经授权的数据抓取、绕过访问控制或批量滥用。
+- **隐私、版权与生成内容责任**：处理个人信息、受版权保护素材或第三方媒体前，须自行取得合法授权；AI 生成的文本、图像或音视频可能存在失真、侵权或合规标识缺失，对外发布前须人工审核。
+- **权限与数据留存**：安装或二次开发浏览器扩展与数据工具前，请自行审查所需权限范围及本地凭据存储方式。
+
+### 开源免责声明
+本项目依据开源协议按**现状（AS IS）**免费提供，不附带任何明示或默示担保。使用者及下游运营方独立承担数据隐私合规（如《个人信息保护法》/GDPR）、知识产权及平台规则责任；严禁将本项目用于任何违法违规或未授权用途。
+<!-- COMPLIANCE:SCOPE-AND-DISCLAIMER:END -->
